@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="../CSS/styles.css"/>
+    <link rel="stylesheet" href="../CSS/swipe.css"/>
+    <script src="../JavaScript/script.js" defer></script>
+    <title>useljivo – Kandidati</title>
+</head>
+<body>
+    <header class="topbar">
+        <a href="index.html" class="logo">useljivo</a>
+        <nav class="tabs">
+            <a href="candidates.html" class="active">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+                Kandidati
+            </a>
+            <a href="#">
+                <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>
+                Poruke
+            </a>
+            <a href="#">
+                <svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>
+                Moji oglasi
+            </a>
+            <a href="#">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                Novi oglas
+            </a>
+        </nav>
+        <div class="user">
+            <span id="user-name">Dragan</span>
+            <a href="login.html" id="logout">Odjavi se</a>
+        </div>
+    </header>
+
+    <main class="feed">
+        <h1 id="candidate-count">3 osobe žele Vaš stan</h1>
+        <p class="subtitle" id="listing-info">Bulevar kralja Aleksandra, 480 €</p>
+
+        <!-- isto pravilo za right i left klase vazi kao i kod apartments.html -->
+        <div class="deck" id="deck">
+            <article class="card candidate" data-id="32">
+                <span class="stamp like">Odobreno</span>
+                <span class="stamp skip">Odbijeno</span>
+                <span class="badge">Kandidat 1 od 3</span>
+                <img src="../images/headshot2.jpg" alt="Stefan Nikolić">
+                <div class="details">
+                    <div class="meta">
+                        <h3>Stefan Nikolić</h3>
+                        <p class="rating"><span class="star">★</span> 5,0 <span>(2)</span></p>
+                    </div>
+                    <dl class="facts">
+                        <div><dt>Porodični status</dt><dd>par</dd></div>
+                        <div><dt>Prihodi</dt><dd>1.200 – 1.800 €</dd></div>
+                        <div><dt>Ljubimci</dt><dd>nema</dd></div>
+                        <div><dt>Navike</dt><dd>ne puši, često putuje</dd></div>
+                    </dl>
+                </div>
+            </article>
+
+            <article class="card candidate" data-id="33">
+                <span class="stamp like">Odobreno</span>
+                <span class="stamp skip">Odbijeno</span>
+                <span class="badge">Kandidat 2 od 3</span>
+                <img src="../images/headshot3.jpg" alt="Jovana Đorđević">
+                <div class="details">
+                    <div class="meta">
+                        <h3>Jovana Đorđević</h3>
+                        <p class="rating"><span class="star">★</span> 4,0 <span>(1)</span></p>
+                    </div>
+                    <dl class="facts">
+                        <div><dt>Porodični status</dt><dd>cimeri</dd></div>
+                        <div><dt>Prihodi</dt><dd>800 – 1.200 €</dd></div>
+                        <div><dt>Ljubimci</dt><dd>nema</dd></div>
+                        <div><dt>Navike</dt><dd>ne puši, svira instrument</dd></div>
+                    </dl>
+                </div>
+            </article>
+        </div>
+
+        <div class="choices" id="choices">
+            <button type="button" id="reject" class="button ghost">Odbijte</button>
+            <button type="button" id="approve" class="button blue">Odobrite</button>
+        </div>
+        <p class="note">Kada odobrite, kandidat dobija Vaš broj telefona i možete da se dopisujete.</p>
+
+        <!-- isto kao i u apartments prikazuje se kada nema vise karata -->
+        <section class="empty" id="empty" hidden>
+            <h2>Nema novih kandidata</h2>
+            <p>Javićemo Vam kad se nekome svidi Vaš stan.</p>
+            <a href="#" class="button blue">Moji oglasi</a>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" hidden>
+        <span id="toast-text">Kandidat je odobren.</span>
+        <button type="button" id="undo">Poništi</button>
+    </div>
+
+    <template id="candidate-template">
+        <article class="card candidate" data-id="">
+            <span class="stamp like">Odobreno</span>
+            <span class="stamp skip">Odbijeno</span>
+            <span class="badge" data-field="redniBroj"></span>
+            <img data-field="slika" src="" alt="">
+            <div class="details">
+                <div class="meta">
+                    <h3 data-field="ime"></h3>
+                    <p class="rating"><span class="star">★</span> <strong data-field="ocena"></strong> <span data-field="brojOcena"></span></p>
+                </div>
+                <dl class="facts">
+                    <div><dt>Porodični status</dt><dd data-field="porodicniStatus"></dd></div>
+                    <div><dt>Prihodi</dt><dd data-field="prihodi"></dd></div>
+                    <div><dt>Ljubimci</dt><dd data-field="ljubimac"></dd></div>
+                    <div><dt>Navike</dt><dd data-field="navike"></dd></div>
+                </dl>
+            </div>
+        </article>
+    </template>
+</body>
+</html>

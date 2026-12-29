@@ -1,0 +1,338 @@
+/* za candidates i apartments */
+
+body {
+    background-color: var(--pink);
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 32px;
+    background-color: white;
+    border-bottom: 1px solid var(--silver);
+}
+
+.topbar .logo {
+    display: inline-block;
+}
+
+.tabs {
+    display: flex;
+    gap: 6px;
+}
+
+.tabs a {
+    display: flex;
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.tabs a.active {
+    background-color: rgba(36, 52, 209, 0.1);
+    color: var(--blue);
+}
+
+.tabs svg {
+    display: none;
+}
+
+.user {
+    display: flex;
+    gap: 12px;
+    margin-left: auto;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.user a {
+    color: var(--blue);
+}
+
+.feed {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 28px 20px;
+}
+
+.feed h1 {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.subtitle {
+    margin-bottom: 18px;
+    color: var(--gray);
+}
+
+.summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.summary svg {
+    width: 18px;
+    height: 18px;
+}
+
+.summary a {
+    margin-left: auto;
+    color: var(--blue);
+    font-weight: 600;
+}
+
+.summary svg,
+.tabs svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.deck {
+    display: grid;
+    margin-bottom: 30px;
+}
+
+.deck .card {
+    grid-area: 1 / 1;
+    position: relative;
+    top: auto;
+    width: 100%;
+    margin: 0;
+    transform-origin: bottom center;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.deck .card:first-child {
+    z-index: 2;
+}
+
+.deck .card:nth-child(2) {
+    transform: translateY(20px) scale(0.94);
+}
+
+.deck .card:nth-child(n + 3) {
+    display: none;
+}
+
+/* preset za swipe-ovanje */
+@keyframes swipe-right {
+    to {
+        transform: translateX(130%) rotate(18deg);
+        opacity: 0;
+    }
+}
+
+@keyframes swipe-left {
+    to {
+        transform: translateX(-130%) rotate(-18deg);
+        opacity: 0;
+    }
+}
+
+.deck .card.right {
+    animation: swipe-right 0.4s ease forwards;
+}
+
+.deck .card.left {
+    animation: swipe-left 0.4s ease forwards;
+}
+
+/* naginjanje dok je mis iznad dugmeta */
+.deck.lean-right .card:first-child {
+    transform: translateX(12px) rotate(4deg);
+}
+
+.deck.lean-left .card:first-child {
+    transform: translateX(-12px) rotate(-4deg);
+}
+
+.deck.lean-right .card:first-child .like,
+.deck.lean-left .card:first-child .skip {
+    opacity: 0.6;
+}
+
+.stamp {
+    position: absolute;
+    top: 24px;
+    z-index: 1;
+    padding: 6px 14px;
+    border: 3px solid;
+    border-radius: var(--radius);
+    background-color: white;
+    font-weight: 800;
+    opacity: 0;
+}
+
+.stamp.like {
+    left: 20px;
+    color: var(--blue);
+    transform: rotate(-12deg);
+}
+
+.stamp.skip {
+    right: 20px;
+    color: var(--ink);
+    transform: rotate(12deg);
+}
+
+.card.right .like,
+.card.left .skip {
+    opacity: 1;
+}
+
+.badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background-color: var(--ink);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.candidate img {
+    height: 260px;
+    object-position: top;
+}
+
+.facts div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--silver);
+    font-size: 15px;
+}
+
+.facts div:last-child {
+    border-bottom: none;
+}
+
+.facts dt {
+    color: var(--gray);
+}
+
+.facts dd {
+    font-weight: 600;
+    text-align: right;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 12px;
+}
+
+.button.ghost {
+    background-color: white;
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.note {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--gray);
+}
+
+.empty {
+    display: grid;
+    gap: 12px;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: min(380px, calc(100% - 40px));
+    padding: 14px 20px;
+    border-radius: var(--radius);
+    background-color: var(--ink);
+    color: white;
+    transform: translateX(-50%);
+}
+
+.toast button {
+    border: none;
+    background: none;
+    color: var(--pink);
+    font-weight: 700;
+}
+
+/* mobilni manje od 720px */
+@media (max-width: 719px) {
+    .topbar {
+        padding: 12px 20px;
+    }
+
+    .user span {
+        display: none;
+    }
+
+    .tabs {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10;
+        justify-content: space-around;
+        padding: 6px 4px;
+        background-color: white;
+        border-top: 1px solid var(--silver);
+    }
+
+    .tabs a {
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    .tabs svg {
+        display: block;
+        width: 22px;
+        height: 22px;
+    }
+
+    .feed {
+        padding: 18px 16px;
+    }
+
+    .feed h1 {
+        font-size: 24px;
+    }
+
+    .toast {
+        bottom: 84px;
+    }
+}
+
+/* dodato da bi hidden zapravo radio */
+[hidden] {
+    display: none;
+}

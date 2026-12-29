@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="../CSS/styles.css"/>
+    <link rel="stylesheet" href="../CSS/swipe.css"/>
+    <script src="../JavaScript/script.js" defer></script>
+    <title>useljivo – Stanovi</title>
+</head>
+<body>
+    <header class="topbar">
+        <a href="index.html" class="logo">useljivo</a>
+        <nav class="tabs">
+            <a href="apartments.html" class="active">
+                <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6"/></svg>
+                Stanovi
+            </a>
+            <a href="#">
+                <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+                Sviđanja
+            </a>
+            <a href="#">
+                <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>
+                Poruke
+            </a>
+            <a href="#">
+                <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+                Kriterijumi
+            </a>
+            <a href="#">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+                Profil
+            </a>
+        </nav>
+        <div class="user">
+            <span id="user-name">Milica</span>
+            <a href="login.html" id="logout">Odjavi se</a>
+        </div>
+    </header>
+
+    <main class="feed">
+        <div class="summary">
+            <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+            <span id="criteria-summary">3 opštine, do 550 €, od 35 m²</span>
+            <a href="#">Izmeni</a>
+        </div>
+
+        <!-- JS treba da doda klasu right (ako im se svidja) ili left (ako im se ne svidja) da bi se uklonilo i dodale animacije kada bude bio JS -->
+        <div class="deck" id="deck">
+            <article class="card" data-id="12">
+                <span class="stamp like">Sviđa mi se</span>
+                <span class="stamp skip">Preskočeno</span>
+                <img src="../images/apartment1.jpg" alt="Jutarnje sunce i terasa za dve stolice">
+                <div class="details">
+                    <div class="meta">
+                        <p class="price">480 € <span>mesečno</span></p>
+                        <p class="rating"><span class="star">★</span> 4,7 <span>(3)</span></p>
+                    </div>
+                    <h3>Jutarnje sunce i terasa za dve stolice</h3>
+                    <p class="location">Zvezdara, Bulevar kralja Aleksandra</p>
+                    <p class="description">Miran stan iznad tramvajske stanice, sa jutarnjim suncem u dnevnoj sobi i terasom taman za dve stolice.</p>
+                    <ul class="features">
+                        <li><strong>45 m²</strong>površina</li>
+                        <li><strong>1,5</strong>soba</li>
+                        <li><strong>3/5</strong>sprat</li>
+                        <li><strong>Lift</strong>ima</li>
+                        <li><strong>Ljubimci</strong>mogu</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card" data-id="10">
+                <span class="stamp like">Sviđa mi se</span>
+                <span class="stamp skip">Preskočeno</span>
+                <img src="../images/apartment3.jpg" alt="Spavaća soba okrenuta dvorištu">
+                <div class="details">
+                    <div class="meta">
+                        <p class="price">430 € <span>mesečno</span></p>
+                        <p class="rating"><span class="star">★</span> 4,0 <span>(1)</span></p>
+                    </div>
+                    <h3>Spavaća soba okrenuta dvorištu</h3>
+                    <p class="location">Voždovac, Vojvode Stepe</p>
+                    <p class="description">Tiha zgrada, nov dušek i dosta mesta za knjige. Do fakulteta se ide peške.</p>
+                    <ul class="features">
+                        <li><strong>38 m²</strong>površina</li>
+                        <li><strong>1,0</strong>soba</li>
+                        <li><strong>2/4</strong>sprat</li>
+                        <li><strong>Bez</strong>lifta</li>
+                        <li><strong>Ljubimci</strong>mogu</li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+
+        <div class="choices" id="choices">
+            <button type="button" id="skip" class="button ghost">✕ Preskoči</button>
+            <button type="button" id="like" class="button blue">♡ Sviđa mi se</button>
+        </div>
+
+        <!-- prikazuje se kad u #deck nema vise kartica -->
+        <section class="empty" id="empty" hidden>
+            <h2>Nema više stanova</h2>
+            <p>Nijedan nov oglas trenutno ne ispunjava tvoje kriterijume. Proširi ih ili ponovo pogledaj preskočene.</p>
+            <a href="#" class="button blue">Izmeni kriterijume</a>
+            <button type="button" id="show-skipped" class="button ghost">Pogledaj preskočene</button>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" hidden>
+        <span id="toast-text">Vlasnik sada vidi tvoj profil.</span>
+        <button type="button" id="undo">Poništi</button>
+    </div>
+
+    <template id="card-template">
+        <article class="card" data-id="">
+            <span class="stamp like">Sviđa mi se</span>
+            <span class="stamp skip">Preskočeno</span>
+            <img data-field="slika" src="" alt="">
+            <div class="details">
+                <div class="meta">
+                    <p class="price"><strong data-field="cena"></strong> € <span>mesečno</span></p>
+                    <p class="rating"><span class="star">★</span> <strong data-field="ocena"></strong> <span data-field="brojRecenzija"></span></p>
+                </div>
+                <h3 data-field="naslov"></h3>
+                <p class="location" data-field="adresa"></p>
+                <p class="description" data-field="opis"></p>
+                <ul class="features">
+                    <li><strong data-field="povrsina"></strong>površina</li>
+                    <li><strong data-field="brojSoba"></strong>soba</li>
+                    <li><strong data-field="sprat"></strong>sprat</li>
+                    <li><strong data-field="lift"></strong>lift</li>
+                    <li><strong data-field="ljubimci"></strong>ljubimci</li>
+                </ul>
+            </div>
+        </article>
+    </template>
+</body>
+</html>
