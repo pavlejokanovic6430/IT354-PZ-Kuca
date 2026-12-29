@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="../CSS/styles.css"/>
+    <link rel="stylesheet" href="../CSS/auth.css"/>
+    <script src="../JavaScript/script.js" defer></script>
+    <title>useljivo – Registracija</title>
+</head>
+<body>
+    <a href="index.html" class="return"><img src="../images/back-arrow-navigation.svg" alt="Nazad na početnu"></a>
+
+    <main class="window wide">
+        <a href="index.html" class="logo">useljivo</a>
+        <h1>Napravi nalog</h1>
+
+        <form id="register-form" method="post" enctype="multipart/form-data">
+            <div class="roles">
+                <label class="role">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                    <span><strong>Tražim stan</strong><small>Listam stanove i popunjavam profil</small></span>
+                    <input type="radio" id="tenant" name="tip" value="stanar" required>
+                </label>
+                <label class="role">
+                    <svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+                    <span><strong>Izdajem stan</strong><small>Postavljam oglase i biram kandidate</small></span>
+                    <input type="radio" id="owner" name="tip" value="vlasnik">
+                </label>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label for="name">Ime i prezime</label>
+                    <input type="text" id="name" name="ime" autocomplete="name" required>
+                </div>
+                <div class="field">
+                    <label for="phone">Telefon</label>
+                    <input type="tel" id="phone" name="telefon" placeholder="064 555 0100" autocomplete="tel" required>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="ime@domen.rs" autocomplete="email" required>
+            </div>
+
+            <div class="field">
+                <label for="password">Lozinka</label>
+                <input type="password" id="password" name="lozinka" autocomplete="new-password" minlength="8" required>
+                <small class="hint">Najmanje 8 znakova</small>
+            </div>
+
+            <div class="field">
+                <label for="photo">Profilna slika (nije obavezno)</label>
+                <input type="file" id="photo" name="slika" accept="image/*">
+            </div>
+
+            <!-- prikazuje se samo kad je izabrano Trazim stan -->
+            <section class="extra">
+                <h2>Kakav stan tražiš?</h2>
+                <p class="note">Nije obavezno, kriterijume možeš da popuniš i kasnije.</p>
+
+                <fieldset>
+                    <legend>Opština</legend>
+                    <div class="chips">
+                        <label class="chip"><input type="checkbox" name="opstine" value="Vračar"><span>Vračar</span></label>
+                        <label class="chip"><input type="checkbox" name="opstine" value="Voždovac"><span>Voždovac</span></label>
+                        <label class="chip"><input type="checkbox" name="opstine" value="Zvezdara"><span>Zvezdara</span></label>
+                        <label class="chip"><input type="checkbox" name="opstine" value="Palilula"><span>Palilula</span></label>
+                        <label class="chip"><input type="checkbox" name="opstine" value="Stari grad"><span>Stari grad</span></label>
+                        <label class="chip"><input type="checkbox" name="opstine" value="Novi Beograd"><span>Novi Beograd</span></label>
+                        <label class="chip"><input type="checkbox" name="opstine" value="Zemun"><span>Zemun</span></label>
+                    </div>
+                </fieldset>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="price">Najviša cena (€ mesečno)</label>
+                        <input type="number" id="price" name="cenaDo" min="100" step="10" placeholder="550">
+                    </div>
+                    <div class="field">
+                        <label for="area">Površina od (m²)</label>
+                        <input type="number" id="area" name="povrsinaOd" min="10" step="5" placeholder="35">
+                    </div>
+                </div>
+
+                <fieldset>
+                    <legend>Broj soba</legend>
+                    <div class="chips">
+                        <label class="chip"><input type="checkbox" name="brojSoba" value="1"><span>1,0</span></label>
+                        <label class="chip"><input type="checkbox" name="brojSoba" value="1.5"><span>1,5</span></label>
+                        <label class="chip"><input type="checkbox" name="brojSoba" value="2"><span>2,0</span></label>
+                        <label class="chip"><input type="checkbox" name="brojSoba" value="2.5"><span>2,5</span></label>
+                        <label class="chip"><input type="checkbox" name="brojSoba" value="3"><span>3,0+</span></label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <label class="toggle">Dozvoljeni ljubimci <input type="checkbox" id="pet" name="ljubimci"></label>
+                    <label class="toggle">Namešten <input type="checkbox" name="namesten"></label>
+                    <label class="toggle"><span>Lift <small>Uključi ako ti je lift obavezan</small></span> <input type="checkbox" name="lift"></label>
+                </fieldset>
+
+                <h2>Tvoj profil</h2>
+                <p class="notice">Vlasnik ovo vidi tek kada Vam se svidi njegov stan.</p>
+
+                <fieldset>
+                    <legend>Mesečni prihodi</legend>
+                    <div class="chips">
+                        <label class="chip"><input type="radio" name="prihodi" value="do-800"><span>do 800 €</span></label>
+                        <label class="chip"><input type="radio" name="prihodi" value="800-1200"><span>800 – 1.200 €</span></label>
+                        <label class="chip"><input type="radio" name="prihodi" value="1200-1800"><span>1.200 – 1.800 €</span></label>
+                        <label class="chip"><input type="radio" name="prihodi" value="preko-1800"><span>preko 1.800 €</span></label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Porodični status</legend>
+                    <div class="chips">
+                        <label class="chip"><input type="radio" name="porodicniStatus" value="Jedna osoba"><span>Jedna osoba</span></label>
+                        <label class="chip"><input type="radio" name="porodicniStatus" value="Par"><span>Par</span></label>
+                        <label class="chip"><input type="radio" name="porodicniStatus" value="Porodica sa decom"><span>Porodica sa decom</span></label>
+                        <label class="chip"><input type="radio" name="porodicniStatus" value="Cimeri"><span>Cimeri</span></label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Navike</legend>
+                    <div class="chips">
+                        <label class="chip"><input type="checkbox" name="navike" value="Ne pušim"><span>Ne pušim</span></label>
+                        <label class="chip"><input type="checkbox" name="navike" value="Radim od kuće"><span>Radim od kuće</span></label>
+                        <label class="chip"><input type="checkbox" name="navike" value="Tiho posle 22 h"><span>Tiho posle 22 h</span></label>
+                        <label class="chip"><input type="checkbox" name="navike" value="Sviram instrument"><span>Sviram instrument</span></label>
+                        <label class="chip"><input type="checkbox" name="navike" value="Često putujem"><span>Često putujem</span></label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <label class="toggle" for="pet">Imam kućnog ljubimca <span class="switch"></span></label>
+                </fieldset>
+
+                <!-- ovo i toggle za imam kucnog ljubimca su povezani -->
+                <div class="pet">
+                    <fieldset>
+                        <legend>Tip ljubimca</legend>
+                        <div class="chips">
+                            <label class="chip"><input type="radio" name="ljubimacTip" value="mačka"><span>Mačka</span></label>
+                            <label class="chip"><input type="radio" name="ljubimacTip" value="pas"><span>Pas</span></label>
+                            <label class="chip"><input type="radio" name="ljubimacTip" value="drugo"><span>Drugo</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Veličina ljubimca</legend>
+                        <div class="chips">
+                            <label class="chip"><input type="radio" name="ljubimacVelicina" value="mala"><span>Mala</span></label>
+                            <label class="chip"><input type="radio" name="ljubimacVelicina" value="srednja"><span>Srednja</span></label>
+                            <label class="chip"><input type="radio" name="ljubimacVelicina" value="velika"><span>Velika</span></label>
+                        </div>
+                    </fieldset>
+                </div>
+            </section>
+
+            <button type="submit" class="button blue full">Napravi nalog</button>
+        </form>
+
+        <p class="alt">Već imaš nalog? <a href="login.html">Prijavi se</a></p>
+    </main>
+</body>
+</html>

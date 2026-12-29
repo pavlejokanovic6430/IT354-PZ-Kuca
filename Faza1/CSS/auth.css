@@ -1,0 +1,371 @@
+/* za login i register */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 70px 20px;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(-45deg, var(--blue), var(--pink), var(--navy), var(--rose));
+    background-size: 400% 400%;
+    animation: shift 15s ease infinite;
+}
+
+@keyframes shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.return {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.return img {
+    width: 28px;
+}
+
+.return:hover {
+    background-color: var(--pink);
+}
+
+.window {
+    width: 100%;
+    max-width: 460px;
+    padding: 36px;
+    background-color: white;
+    border-radius: var(--corner);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.wide {
+    max-width: 620px;
+}
+
+.banner {
+    width: calc(100% + 72px);
+    max-width: none;
+    height: 170px;
+    margin: -36px -36px 24px;
+    object-fit: cover;
+    border-radius: var(--corner) var(--corner) 0 0;
+}
+
+.window .logo {
+    display: inline-block;
+    margin-bottom: 22px;
+}
+
+.window h1 {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.lead {
+    margin: -14px 0 22px;
+    color: var(--gray);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.field input {
+    padding: 12px 14px;
+    border: 1.5px solid var(--silver);
+    border-radius: var(--radius);
+    font: inherit;
+    color: var(--ink);
+}
+
+.field input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(36, 52, 209, 0.15);
+}
+
+.field input:user-invalid {
+    border-color: #C62828;
+}
+
+.hint {
+    font-size: 13px;
+    color: var(--gray);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+
+.roles {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.role {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--silver);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.role:has(input:checked) {
+    border-color: var(--blue);
+    background-color: rgba(36, 52, 209, 0.08);
+}
+
+.role svg {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.role small {
+    display: block;
+    font-size: 13px;
+    color: var(--gray);
+}
+
+.role input {
+    appearance: none;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin-left: auto;
+    border: 2px solid var(--gray);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.role input:checked {
+    border-color: var(--blue);
+    background-color: var(--blue);
+    box-shadow: inset 0 0 0 4px white;
+}
+
+
+.extra,
+.pet {
+    display: none;
+}
+
+form:has(#tenant:checked) .extra,
+form:has(#pet:checked) .pet {
+    display: block;
+}
+
+.extra {
+    margin: 8px 0 22px;
+    padding-top: 24px;
+    border-top: 1px solid var(--silver);
+}
+
+.extra h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.note {
+    margin-bottom: 18px;
+    font-size: 14px;
+    color: var(--gray);
+}
+
+.notice {
+    margin: 10px 0 18px;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    background-color: var(--pink);
+    font-size: 14px;
+}
+
+fieldset {
+    border: none;
+    margin-bottom: 18px;
+}
+
+legend {
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip input {
+    position: absolute;
+    opacity: 0;
+}
+
+.chip span {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1.5px solid var(--silver);
+    border-radius: var(--radius);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.chip input:checked + span {
+    border-color: var(--blue);
+    background-color: var(--blue);
+    color: white;
+}
+
+.chip input:checked + span::before {
+    content: "✓ ";
+}
+
+.chip input:focus-visible + span {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--silver);
+    cursor: pointer;
+}
+
+.toggle small {
+    display: block;
+    font-size: 13px;
+    color: var(--gray);
+}
+
+.toggle input,
+.switch {
+    appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 46px;
+    height: 26px;
+    border-radius: 13px;
+    background-color: var(--gray);
+    cursor: pointer;
+}
+
+.toggle input::before,
+.switch::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: white;
+}
+
+.toggle input:checked,
+form:has(#pet:checked) .switch {
+    background-color: var(--blue);
+}
+
+.toggle input:checked::before,
+form:has(#pet:checked) .switch::before {
+    left: 23px;
+}
+
+
+.full {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+}
+
+.alt {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--gray);
+}
+
+.alt a {
+    color: var(--blue);
+    font-weight: 600;
+}
+
+/* mobilni manje od 720px */
+@media (max-width: 719px) {
+    body {
+        padding: 88px 12px 24px;
+    }
+
+    .return {
+        top: 14px;
+        left: 14px;
+    }
+
+    .window {
+        padding: 24px;
+    }
+
+    .banner {
+        width: calc(100% + 48px);
+        margin: -24px -24px 20px;
+    }
+
+    .window h1 {
+        font-size: 26px;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

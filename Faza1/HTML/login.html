@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="../CSS/styles.css"/>
+    <link rel="stylesheet" href="../CSS/auth.css"/>
+    <script src="../JavaScript/script.js" defer></script>
+    <title>useljivo – Prijava</title>
+</head>
+<body>
+    <a href="index.html" class="return"><img src="../images/back-arrow-navigation.svg"></a>
+
+    <main class="window">
+        <img src="../images/banner.jpg" alt="Niz kuca" class="banner">
+        <a href="index.html" class="logo">useljivo</a>
+        <h1>Prijavi se</h1>
+        <p class="lead">Drago nam je što si opet tu.</p>
+
+        <form id="login-form" method="post">
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="ime@domen.rs" autocomplete="email" required>
+            </div>
+
+            <div class="field">
+                <label for="password">Lozinka</label>
+                <input type="password" id="password" name="lozinka" autocomplete="current-password" minlength="8" required>
+            </div>
+
+            <button type="submit" class="button blue full">Prijavi se</button>
+        </form>
+
+        <p class="alt">Nemaš nalog? <a href="register.html">Napravi nalog</a></p>
+    </main>
+</body>
+</html>
