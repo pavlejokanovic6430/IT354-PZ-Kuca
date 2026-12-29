@@ -1,12 +1,123 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="../CSS/styles.css"/>
-    <title>Moja Kuca</title>
+    <title>useljivo – Početna</title>
 </head>
 <body>
-    
+    <header class="hero">
+        <nav class="nav container">
+            <a href="index.html" class="logo">useljivo</a>
+            <ul class="links">
+                <li class="desktop"><a href="#how">Kako radi</a></li>
+                <li class="desktop"><a href="#owners">Za vlasnike</a></li>
+                <li><a href="#">Prijava</a></li>
+                <li class="desktop"><a href="#" class="button pink">Napravi nalog</a></li>
+            </ul>
+        </nav>
+
+        <div class="content container">
+            <div class="intro">
+                <h1>Stan koji ti odgovara. Vlasnik kome odgovaraš.</h1>
+                <p>Listaj stanove po svojim kriterijumima i povuci udesno kad ti se neki dopadne. Vlasnik vidi samo zainteresovane.</p>
+                <div class="actions">
+                    <a href="#" class="button pink">Tražim stan</a>
+                    <a href="#" class="button outline">Izdajem stan</a>
+                </div>
+            </div>
+
+            <div class="cards">
+                <article class="card front">
+                    <span class="tape"></span>
+                    <img src="../images/apartment1.jpg" alt="Svetla dnevna soba sa plavim kaucem">
+                    <div class="details">
+                        <div class="meta">
+                            <p class="price">480 € <span>mesečno</span></p>
+                            <p class="rating"><span class="star">★</span> 4,6 <span>(12)</span></p>
+                        </div>
+                        <h3>Jutarnje sunce i terasa za dve stolice</h3>
+                        <p class="location">Zvezdara, Bulevar kralja Aleksandra</p>
+                        <p class="description">Miran stan iznad tramvajske stanice. Đeram pijaca je na pet minuta, a komšije zalivaju cveće kad si na putu.</p>
+                        <ul class="features">
+                            <li><strong>45 m²</strong>površina</li>
+                            <li><strong>1,5</strong>soba</li>
+                            <li><strong>3/5</strong>sprat</li>
+                            <li><strong>Lift</strong>ima</li>
+                            <li><strong>Ljubimci</strong>mogu</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="card back">
+                    <span class="tape"></span>
+                    <img src="../images/apartment3.jpg" alt="Stan sa kuhinjom i trpezarijskim stolom">
+                    <div class="details">
+                        <div class="meta">
+                            <p class="price">380 € <span>mesečno</span></p>
+                            <p class="rating"><span class="star">★</span> 4,2 <span>(7)</span></p>
+                        </div>
+                        <h3>Spavaća soba okrenuta dvorištu</h3>
+                        <p class="location">Voždovac, Vojvode Stepe</p>
+                        <p class="description">Stara zgrada, nov dušek i dosta mesta za knjige. Do fakulteta se ide peške.</p>
+                        <ul class="features">
+                            <li><strong>28 m²</strong>površina</li>
+                            <li><strong>1,0</strong>soba</li>
+                            <li><strong>2/4</strong>sprat</li>
+                            <li><strong>Bez</strong>lifta</li>
+                            <li><strong>Ljubimci</strong>mogu</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="how" class="how container">
+            <h2>Kako radi</h2>
+            <ol class="steps">
+                <li class="step">
+                    <span class="number">1</span>
+                    <div>
+                        <h3>Zadaš kriterijume</h3>
+                        <p>Opština, cena, broj soba i ljubimci. Ostale stanove ne prikazujemo.</p>
+                    </div>
+                </li>
+                <li class="step">
+                    <span class="number">2</span>
+                    <div>
+                        <h3>Povučeš karticu udesno</h3>
+                        <p>Levo preskačeš, desno znači da ti se stan sviđa.</p>
+                    </div>
+                </li>
+                <li class="step">
+                    <span class="number">3</span>
+                    <div>
+                        <h3>Vlasnik bira kome odgovara</h3>
+                        <p>Tvoj profil vidi tek kad ti se dopadne njegov stan.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section id="owners" class="owners">
+            <div class="pitch">
+                <h2>Izdajete stan?</h2>
+                <p>Javljaju Vam se samo ljudi kojima se stan već dopao, sa popunjenim profilom. Bez nepotrebnih razgledanja.</p>
+                <a href="#" class="button blue">Postavite oglas</a>
+            </div>
+            <div class="faces">
+                <img src="../images/headshot1.jpg" alt=" 1">
+                <img src="../images/headshot2.jpg" alt="Zakupac 2">
+                <img src="../images/headshot3.jpg" alt="Zakupac 3">
+            </div>
+        </section>
+    </main>
+
 </body>
 </html>
